@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Valentine Saku 🌻❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --val-red: #ff3366;
+            --sun-yellow: #f1c40f;
+            --text-color: #4a3121;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --hybrid-gradient: linear-gradient(45deg, var(--val-red), var(--sun-yellow));
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #f6d365, #fda085);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* Floating Background Elements */
+        .bg-element {
+            position: absolute;
+            animation: floatUp linear infinite;
+            bottom: -50px;
+            opacity: 0.6;
+            z-index: 0;
+            user-select: none;
+        }
+        @keyframes floatUp { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+
+        /* Main Card Design */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: 35px;
+            border: 2px solid rgba(255,255,255,0.6);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 400px;
+            width: 90%; 
+            z-index: 10;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--val-red);
+            font-size: 2.8rem;
+            margin: 0 0 10px 0;
+            line-height: 1.1;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.4);
+        }
+
+        .typewriter {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            min-height: 50px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        /* Buttons Group */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap; 
+        }
+
+        button {
+            padding: 14px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            transition: transform 0.2s ease;
+            white-space: nowrap;
+            flex: 1 1 auto; 
+            min-width: 120px;
+        }
+
+        /* Primary Button (Yes/Correct) */
+        .btn-primary {
+            background: var(--hybrid-gradient);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.3);
+            /* Gentle Pulse Animation */
+            animation: pulse-gentle 2s infinite;
+        }
+        @keyframes pulse-gentle {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Secondary Button (Wrong Options) */
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.8);
+            color: #7f8c8d;
+            border: 2px solid white;
+        }
+        .btn-secondary:active { transform: scale(0.95); background: #ffebee; }
+
+        /* THE RUNAWAY NO BUTTON */
+        #noBtn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #7f8c8d;
+            border: 2px solid #ddd;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative; /* Starts relative, becomes fixed */
+            z-index: 1000; /* Always on top */
+            /* Smooth jump animation */
+            transition: top 0.2s ease, left 0.2s ease; 
+        }
+
+        .main-icon { 
+            font-size: 4rem; 
+            display: block; 
+            margin-bottom: 10px; 
+            animation: bounce 2s infinite; 
+            filter: drop-shadow(0 5px 5px rgba(255,51,102,0.2));
+        }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Error Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3); 
+            backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 2000;
+        }
+
+        .modal {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,255,255,0.6);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            padding: 30px;
+            border-radius: 35px;
+            text-align: center;
+            width: 80%;
+            max-width: 300px;
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal h2 { color: var(--val-red); margin: 10px 0; font-size: 1.5rem; }
+        .modal p { color: var(--text-color); font-weight: 600; margin-bottom: 20px; }
+        .modal button { background: var(--hybrid-gradient); color: white; width: 100%; }
+
+        @keyframes popUp { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        @media (max-width: 400px) {
+            h1 { font-size: 2.2rem; }
+            button { padding: 12px 20px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-container"></div>
+
+    <div class="modal-overlay" id="errorModal">
+        <div class="modal">
+            <div style="font-size: 4rem;">🥺</div>
+            <h2 id="errorTitle">Oh no!</h2>
+            <p id="errorText">Kaveesha ayya will be sad!</p>
+            <button onclick="closeModal()">Okay Sorry! ❤️</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <span class="main-icon" id="mainIcon">🌻</span>
+
+        <div class="step active" id="step1">
+            <h1>My Dearest Saku...</h1>
+            <div class="typewriter" id="text1"></div>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="nextStep(2)">YES!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div class="step" id="step2">
+            <h1>Wait a second!</h1>
+            <div class="typewriter">Saku is saying YES louder! 😱</div>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="nextStep(3)">Of course!</button>
+                <button class="btn-secondary" onclick="triggerError()">Maybe?</button>
+            </div>
+        </div>
+
+        <div class="step" id="step3">
+            <h1>Are you sure?</h1>
+            <div class="typewriter">Like, 100% really sure?</div>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="nextStep(4)">Yes, I am!</button>
+                <button class="btn-secondary" onclick="triggerError()">I think so...</button>
+            </div>
+        </div>
+
+        <div class="step" id="step4">
+            <h1>Obviously?</h1>
+            <div class="typewriter">Is there any doubt at all?</div>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="nextStep(5)">Obviously! No</button>
+                <button class="btn-secondary" onclick="triggerError()">A little bit</button>
+            </div>
+        </div>
+
+        <div class="step" id="step5">
+            <h1>Even after...</h1>
+            <div class="typewriter">All the troubles I caused with your life</div>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="finish()">Yes, I love you! 🌻❤️</button>
+                <button class="btn-secondary" onclick="triggerError()">No thanks</button>
+            </div>
+        </div>
+
+        <div class="step" id="step6">
+            <h1>I Love You Saku!</h1>
+            <p style="font-size: 1.4rem; color: var(--val-red); font-weight: 800; margin: 20px 0;">
+                You are my love of life! 🌻❤️
+            </p>
+            <p style="color: var(--text-color); font-weight: 600;">
+                I only belong to you my dear.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const stepIcons = { 1: "🌻", 2: "😲", 3: "🤔", 4: "😏", 5: "🥺", 6: "🥰" };
+        const text1 = "Will you be my Valentine?";
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text1.length) {
+                document.getElementById("text1").innerHTML += text1.charAt(i);
+                i++;
+                setTimeout(typeWriter, 60);
+            }
+        }
+        window.onload = () => { typeWriter(); createBgElements(); };
+
+        const noBtn = document.getElementById('noBtn');
+        const mainIcon = document.getElementById('mainIcon');
+        const errorModal = document.getElementById('errorModal');
+        const errorText = document.getElementById('errorText');
+        const errorTitle = document.getElementById('errorTitle');
+
+        // Navigation
+        function nextStep(id) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + id).classList.add('active');
+            
+            if(stepIcons[id]) {
+                mainIcon.innerText = stepIcons[id];
+                mainIcon.style.animation = 'none';
+                mainIcon.offsetHeight; 
+                mainIcon.style.animation = 'bounce 2s infinite';
+            }
+            confetti({ particleCount: 30, spread: 60, origin: { y: 0.7 }, colors: ['#ff3366', '#f1c40f'] });
+        }
+
+        // Error Popups
+        function triggerError(isRunaway = false) {
+            if(isRunaway) {
+                errorTitle.innerText = "No 'No'!";
+                errorText.innerText = "Your comrade & the sunflowers will be sad! 🌻";
+            } else {
+                errorTitle.innerText = "Oh no!";
+                errorText.innerText = "Kaveesha ayya will be sad! 🥺";
+            }
+            errorModal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            errorModal.style.display = 'none';
+            // If No button was clicked, move it again just in case
+            if(errorTitle.innerText === "No 'No'!") {
+                moveButton();
+            }
+        }
+
+        // --- NEW JUMP LOGIC (NEVER DISAPPEARS) ---
+        function moveButton() {
+            // Get safe boundaries (Screen size minus button size minus padding)
+            const padding = 20;
+            const maxWidth = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight - padding;
+
+            // Generate Random Coordinates
+            const x = Math.max(padding, Math.random() * maxWidth);
+            const y = Math.max(padding, Math.random() * maxHeight);
+
+            // Apply fixed position to jump out of the card
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+            
+            // NOTE: No scaling logic here. It just moves.
+        }
+
+        // Triggers (Desktop & Mobile)
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { 
+            e.preventDefault(); 
+            moveButton(); 
+        });
+        
+        // Failsafe: If clicked, show popup then move
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            triggerError(true);
+            moveButton();
+        });
+
+        // Finish
+        function finish() {
+            nextStep(6);
+            launchBigConfetti();
+        }
+
+        // Background
+        function createBgElements() {
+            const container = document.getElementById('bg-container');
+            const elements = ['🌻', '❤️', '🌼', '🐝', '✨', '💖'];
+            for (let j = 0; j < 25; j++) {
+                const el = document.createElement('div');
+                el.classList.add('bg-element');
+                el.innerText = elements[Math.floor(Math.random() * elements.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = Math.random() * 10 + 10 + 's';
+                el.style.fontSize = Math.random() * 20 + 15 + 'px';
+                container.appendChild(el);
+            }
+        }
+
+        function launchBigConfetti() {
+            var duration = 4000;
+            var end = Date.now() + duration;
+            const colors = ['#ff3366', '#f1c40f', '#2ecc71', '#ffffff'];
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+</html>
